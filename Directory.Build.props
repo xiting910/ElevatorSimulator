@@ -1,0 +1,68 @@
+<Project>
+
+  <!-- 所有项目共用的属性 -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Nullable>enable</Nullable>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NoWarn>$(NoWarn);NU1507</NoWarn>
+  </PropertyGroup>
+
+  <!-- 根据项目名是否包含 .Client 或 .Server 判断是否为 WinForms 项目 -->
+  <PropertyGroup>
+    <IsWinFormsProject Condition="$(MSBuildProjectName.Contains('.Client')) Or $(MSBuildProjectName.Contains('.Server'))">true</IsWinFormsProject>
+  </PropertyGroup>
+
+  <!-- 根据项目名是否以 .Tests 结尾判断是否为测试项目 -->
+  <PropertyGroup>
+    <IsTestProject Condition="$(MSBuildProjectName.EndsWith('.Tests'))">true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- WinForms 项目(包含测试项目): 设置目标框架为 net10.0-windows, 启用 WindowsTargeting -->
+  <PropertyGroup Condition="'$(IsWinFormsProject)' == 'true'">
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+
+  <!-- WinForms 项目: 设置输出类型为 WinExe, 启用 WindowsForms, 发布为单文件, 自包含 -->
+  <PropertyGroup Condition="'$(IsWinFormsProject)' == 'true' And '$(IsTestProject)' != 'true'">
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <!-- 其他非 WinForms 项目: 设置目标框架为 net10.0 -->
+  <PropertyGroup Condition="'$(IsWinFormsProject)' != 'true'">
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <!-- 非测试项目生成 XML 文档 -->
+  <PropertyGroup Condition="'$(IsTestProject)' != 'true'">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- 仅测试项目: 启用隐式 using + 不可打包, 忽略特定警告 -->
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CA1707;CA1859;CA1711;CA1001;CA2007;CA2000;CA1822;CA1823;CA1861</NoWarn>
+  </PropertyGroup>
+
+  <!-- 仅测试项目: 引用测试相关的 NuGet 包 -->
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <!-- 仅测试项目: 引用 Xunit -->
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

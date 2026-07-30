@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/others/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+    <File Path=".gitignore" />
+    <File Path="CHANGELOG.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/srcs/">
+    <Project Path="srcs/ElevatorSimulator.Client/ElevatorSimulator.Client.csproj" Id="6d0daf12-a74e-447b-b8bc-ee31608432c4" />
+    <Project Path="srcs/ElevatorSimulator.Server/ElevatorSimulator.Server.csproj" Id="dcf9ffdf-6bb3-4ab0-83cb-41c9c29e12fa" />
+    <Project Path="srcs/ElevatorSimulator.Share/ElevatorSimulator.Share.csproj" Id="4b0b0f5c-8b0a-4c61-9933-75146bc9ba03" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ElevatorSimulator.Server.Tests/ElevatorSimulator.Server.Tests.csproj" Id="a4191953-9ed1-424d-b33e-d80ddf047e20" />
+    <Project Path="tests/ElevatorSimulator.Share.Tests/ElevatorSimulator.Share.Tests.csproj" Id="8bd03832-b63e-4629-8bc8-1723ee737cd8" />
+    <Project Path="tests/ElevatorSimulator.Client.Tests/ElevatorSimulator.Client.Tests.csproj" Id="aed45570-2d69-4601-8406-0fd89a9441c9" />
+  </Folder>
+</Solution>
