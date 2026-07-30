@@ -56,7 +56,7 @@ public sealed class MessageServiceTests
         await service.SendAsync(msg);
 
         // Assert
-        _messengerMock.Verify(m => m.SendAsync(It.IsAny<Stream>(), It.IsAny<Message>(), It.IsAny<CancellationToken>()), Times.Never);
+        _messengerMock.Verify(m => m.SendAsync(It.IsAny<Stream>(), It.IsAny<Message>(), TestContext.Current.CancellationToken), Times.Never);
     }
 
     /// <summary>
@@ -68,7 +68,7 @@ public sealed class MessageServiceTests
         // Arrange
         using var stream = new MemoryStream();
         _ = _streamAccessorMock.Setup(s => s.Stream).Returns(stream);
-        _ = _messengerMock.Setup(m => m.SendAsync(stream, It.IsAny<Message>(), It.IsAny<CancellationToken>()))
+        _ = _messengerMock.Setup(m => m.SendAsync(stream, It.IsAny<Message>(), TestContext.Current.CancellationToken))
             .Returns(Task.CompletedTask);
         var service = CreateService();
         var msg = new ExternalCallMessage { Floor = 3, Direction = Direction.Down };
@@ -89,7 +89,7 @@ public sealed class MessageServiceTests
         // Arrange
         using var stream = new MemoryStream();
         _ = _streamAccessorMock.Setup(s => s.Stream).Returns(stream);
-        _ = _messengerMock.Setup(m => m.SendAsync(stream, It.IsAny<Message>(), It.IsAny<CancellationToken>()))
+        _ = _messengerMock.Setup(m => m.SendAsync(stream, It.IsAny<Message>(), TestContext.Current.CancellationToken))
             .ThrowsAsync(new IOException("network error"));
         var service = CreateService();
 

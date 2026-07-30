@@ -23,12 +23,11 @@ public sealed class StreamMessengerTests
         // Arrange
         using var stream = new MemoryStream();
         var msg = new HeartbeatMessage();
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result);
@@ -44,12 +43,11 @@ public sealed class StreamMessengerTests
         // Arrange
         using var stream = new MemoryStream();
         var msg = new ExternalCallMessage { Floor = 5, Direction = Direction.Up };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result);
@@ -67,12 +65,11 @@ public sealed class StreamMessengerTests
         // Arrange
         using var stream = new MemoryStream();
         var msg = new InternalCallMessage { ElevatorId = 1, TargetFloor = 10 };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result);
@@ -98,12 +95,11 @@ public sealed class StreamMessengerTests
             DoorOpenRatio = 1.0,
             InternalCalls = [2, 8, 20]
         };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result);
@@ -133,12 +129,11 @@ public sealed class StreamMessengerTests
                 [10] = [Direction.Down]
             }
         };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result);
@@ -157,10 +152,9 @@ public sealed class StreamMessengerTests
     {
         // Arrange
         using var stream = new MemoryStream(); // position=0, length=0
-        using var cts = new CancellationTokenSource(1000);
 
         // Act
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Null(result);
@@ -176,14 +170,13 @@ public sealed class StreamMessengerTests
         using var stream = new MemoryStream();
         var msg1 = new ExternalCallMessage { Floor = 1, Direction = Direction.Up };
         var msg2 = new ExternalCallMessage { Floor = 3, Direction = Direction.Down };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg1, cts.Token);
-        await _messenger.SendAsync(stream, msg2, cts.Token);
+        await _messenger.SendAsync(stream, msg1, TestContext.Current.CancellationToken);
+        await _messenger.SendAsync(stream, msg2, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result1 = await _messenger.ReceiveAsync(stream, cts.Token);
-        var result2 = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result1 = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
+        var result2 = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result1);
@@ -202,12 +195,11 @@ public sealed class StreamMessengerTests
         // Arrange
         using var stream = new MemoryStream();
         var msg = new CancelExternalCallMessage { Floor = 7, Direction = Direction.Up };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         _ = Assert.IsType<CancelExternalCallMessage>(result);
@@ -222,12 +214,11 @@ public sealed class StreamMessengerTests
         // Arrange
         using var stream = new MemoryStream();
         var msg = new ClientIdentityMessage { ClientId = "test-client-123" };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result);

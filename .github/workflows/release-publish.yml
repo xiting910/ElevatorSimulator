@@ -44,11 +44,11 @@ jobs:
 
       # 4. 发布服务端
       - name: Publish Server
-        run: dotnet publish srcs\ElevatorSimulator.Server\ElevatorSimulator.Server.csproj -c Release -r win-x64 -o publish\Server
+        run: dotnet publish srcs\ElevatorSimulator.Server\ElevatorSimulator.Server.csproj -c Release -r win-x64 -o publish\Server --self-contained true
 
       # 5. 发布客户端
       - name: Publish Client
-        run: dotnet publish srcs\ElevatorSimulator.Client\ElevatorSimulator.Client.csproj -c Release -r win-x64 -o publish\Client
+        run: dotnet publish srcs\ElevatorSimulator.Client\ElevatorSimulator.Client.csproj -c Release -r win-x64 -o publish\Client --self-contained true
 
       # 6. 生成 Commit 变更日志
       - name: Generate Changelog

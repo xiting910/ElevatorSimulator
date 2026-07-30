@@ -21,7 +21,6 @@ permissions:
 # 定义分析任务
 jobs:
   analyze:
-    name: Analyze
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -29,11 +28,11 @@ jobs:
         language: ["csharp"]
 
     steps:
-      # 检出代码库内容
+      # 1. 检出代码库内容
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # 初始化 CodeQL 引擎
+      # 2. 初始化 CodeQL 引擎
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
         with:
@@ -42,7 +41,7 @@ jobs:
             paths-ignore:
               - "**/tests/**"
 
-      # 安装 .NET 10 SDK
+      # 3. 安装 .NET 10 SDK
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v6
         with:
@@ -53,11 +52,11 @@ jobs:
             **/*.props
             **/*.slnx
 
-      # CodeQL 自动检测构建系统并编译
+      # 4. CodeQL 自动检测构建系统并编译
       - name: Autobuild
         uses: github/codeql-action/autobuild@v4
 
-      # 执行分析并将结果上传到 GitHub Security 面板
+      # 5. 执行分析并将结果上传到 GitHub Security 面板
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
         with:

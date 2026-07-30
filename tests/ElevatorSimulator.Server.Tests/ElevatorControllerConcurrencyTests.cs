@@ -54,7 +54,7 @@ public sealed class ElevatorControllerConcurrencyTests
         for (var i = 0; i < tasks.Length; i++)
         {
             var floor = i + 1;
-            tasks[i] = Task.Run(() => controller.AddInternalTask(floor));
+            tasks[i] = Task.Run(() => controller.AddInternalTask(floor), TestContext.Current.CancellationToken);
         }
 
         await Task.WhenAll(tasks);
@@ -76,7 +76,7 @@ public sealed class ElevatorControllerConcurrencyTests
         for (var i = 0; i < tasks.Length; i++)
         {
             var floor = i + 1;
-            tasks[i] = Task.Run(() => controller.AddExternalTask(floor, Direction.Up));
+            tasks[i] = Task.Run(() => controller.AddExternalTask(floor, Direction.Up), TestContext.Current.CancellationToken);
         }
 
         await Task.WhenAll(tasks);
@@ -105,7 +105,7 @@ public sealed class ElevatorControllerConcurrencyTests
             {
                 controller.AddInternalTask(floor + 30);
                 controller.RemoveExternalTask(floor, Direction.Up);
-            });
+            }, TestContext.Current.CancellationToken);
         }
 
         await Task.WhenAll(tasks);
@@ -127,7 +127,7 @@ public sealed class ElevatorControllerConcurrencyTests
             {
                 _ = state.AddFloorCall(floor, dir);
                 _ = state.RemoveFloorCall(floor, dir);
-            });
+            }, TestContext.Current.CancellationToken);
         }
 
         await Task.WhenAll(tasks);
@@ -148,7 +148,7 @@ public sealed class ElevatorControllerConcurrencyTests
             {
                 _ = state.AddInternalCall(floor);
                 _ = state.RemoveInternalCall(floor);
-            });
+            }, TestContext.Current.CancellationToken);
         }
 
         await Task.WhenAll(tasks);
@@ -175,7 +175,7 @@ public sealed class ElevatorControllerConcurrencyTests
                     _ = state.Door;
                     state.Door = DoorState.Closed;
                 }
-            });
+            }, TestContext.Current.CancellationToken);
         }
 
         await Task.WhenAll(tasks);

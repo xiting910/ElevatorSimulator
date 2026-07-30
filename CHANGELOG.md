@@ -9,6 +9,13 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 测试框架从 xunit v2 迁移到 xunit.v3 v3.2.2, 启用 Microsoft.Testing.Platform 支持, 移除 Microsoft.NET.Test.Sdk 依赖, 测试项目设置 OutputType=Exe
+- 测试代码中 `CancellationTokenSource` 替换为 `TestContext.Current.CancellationToken`, `Task.Run` 调用添加 CancellationToken 参数
+- SelfContained 发布配置从 Directory.Build.props 移至 release-publish 工作流的 `dotnet publish --self-contained true` 命令参数
+- 优化 CodeQL 分析、Dependabot 自动合并等 workflow 的步骤注释和可读性
+
 ---
 
 ## [1.0.0] - 2026-07-25

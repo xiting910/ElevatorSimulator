@@ -51,12 +51,11 @@ public sealed class MessageSerializationTests
         // Arrange
         using var stream = new MemoryStream();
         var original = new ExternalCallMessage { Floor = 1, Direction = Direction.Up };
-        using var cts = new CancellationTokenSource(5000);
 
         // Act
-        await _messenger.SendAsync(stream, original, cts.Token);
+        await _messenger.SendAsync(stream, original, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.NotNull(result);
@@ -76,10 +75,9 @@ public sealed class MessageSerializationTests
         // Write a negative length prefix
         stream.Write(System.BitConverter.GetBytes(-1));
         stream.Position = 0;
-        using var cts = new CancellationTokenSource(1000);
 
         // Act
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         // Assert
         Assert.Null(result);
@@ -92,11 +90,10 @@ public sealed class MessageSerializationTests
     private async Task AssertRoundTrip(Message msg)
     {
         using var stream = new MemoryStream();
-        using var cts = new CancellationTokenSource(5000);
 
-        await _messenger.SendAsync(stream, msg, cts.Token);
+        await _messenger.SendAsync(stream, msg, TestContext.Current.CancellationToken);
         stream.Position = 0;
-        var result = await _messenger.ReceiveAsync(stream, cts.Token);
+        var result = await _messenger.ReceiveAsync(stream, TestContext.Current.CancellationToken);
 
         Assert.NotNull(result);
         Assert.IsType(msg.GetType(), result);

@@ -88,7 +88,7 @@ public sealed class ConnectionServiceTests
     public async Task Connect_InvokesTransportFactory_AndConnectionAttempt()
     {
         var connectTcs = new TaskCompletionSource<bool>();
-        _ = _transportMock.Setup(t => t.ConnectAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
+        _ = _transportMock.Setup(t => t.ConnectAsync(It.IsAny<string>(), It.IsAny<int>(), TestContext.Current.CancellationToken))
             .Returns(connectTcs.Task);
         _ = _transportMock.Setup(t => t.IsConnected).Returns(false);
         var service = CreateService();
@@ -96,7 +96,7 @@ public sealed class ConnectionServiceTests
         service.Connect("127.0.0.1", 8888);
 
         // 等待异步连接循环启动
-        await Task.Delay(100);
+        await Task.Delay(100, TestContext.Current.CancellationToken);
         _factoryMock.Verify(f => f(), Times.AtLeastOnce);
         _transportMock.Verify(t => t.ConnectAsync("127.0.0.1", 8888, It.IsAny<CancellationToken>()), Times.AtLeastOnce);
 
@@ -117,16 +117,16 @@ public sealed class ConnectionServiceTests
         _ = _factoryMock.Setup(f => f()).Returns(_transportMock.Object);
 
         using var ms = new MemoryStream();
-        _ = _transportMock.Setup(t => t.ConnectAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
+        _ = _transportMock.Setup(t => t.ConnectAsync(It.IsAny<string>(), It.IsAny<int>(), TestContext.Current.CancellationToken))
             .Returns(Task.FromResult(true));
         _ = _transportMock.Setup(t => t.IsConnected).Returns(true);
         _ = _transportMock.Setup(t => t.GetStream()).Returns(ms);
-        _ = _messengerMock.Setup(m => m.SendAsync(It.IsAny<Stream>(), It.IsAny<Message>(), It.IsAny<CancellationToken>()))
+        _ = _messengerMock.Setup(m => m.SendAsync(It.IsAny<Stream>(), It.IsAny<Message>(), TestContext.Current.CancellationToken))
             .Returns(Task.CompletedTask);
         var service = CreateService();
 
         service.Connect("127.0.0.1", 8888);
-        await Task.Delay(200);
+        await Task.Delay(200, TestContext.Current.CancellationToken);
 
         _messengerMock.Verify(m => m.SendAsync(
             It.IsAny<Stream>(),
@@ -142,18 +142,18 @@ public sealed class ConnectionServiceTests
     public async Task Connect_CalledTwice_CancelsPrevious()
     {
         var firstConnectTcs = new TaskCompletionSource<bool>();
-        _ = _transportMock.Setup(t => t.ConnectAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<CancellationToken>()))
+        _ = _transportMock.Setup(t => t.ConnectAsync(It.IsAny<string>(), It.IsAny<int>(), TestContext.Current.CancellationToken))
             .Returns(firstConnectTcs.Task);
         _ = _transportMock.Setup(t => t.IsConnected).Returns(false);
         var service = CreateService();
 
         service.Connect("127.0.0.1", 8888);
-        await Task.Delay(50);
+        await Task.Delay(50, TestContext.Current.CancellationToken);
         service.Connect("127.0.0.1", 9999);
 
         Assert.True(firstConnectTcs.Task.IsCanceled || !firstConnectTcs.Task.IsCompletedSuccessfully);
 
-        _ = firstConnectTcs.TrySetCanceled();
+        _ = firstConnectTcs.TrySetCanceled(TestContext.Current.CancellationToken);
         service.Disconnect();
     }
 
